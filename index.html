@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 5 Study Guide | Circular Motion and Gravitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#070d1c; --deep:#0c1630; --panel:#111d3a; --line:#26365e;
+  --moon:#ecebe6; --text:#d9dee9; --dim:#9aa6bd;
+  --blue:#4a8ae0; --blue-deep:#2a5fb0; --orange:#f2a23a; --ok:#8fd19e; --no:#ff9b8a;
+  --display:"Black Ops One","Impact","Arial Black",sans-serif;
+  --body:"Barlow","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --cond:"Barlow Semi Condensed","Arial Narrow","Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--space);color:var(--text);font:400 1.04rem/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px);
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 38% 62%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 88% 44%,#fff7 50%,transparent 51%);background-size:420px 420px;background-attachment:fixed}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:#070d1ceb;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.5rem 1.1rem;flex-wrap:wrap}
+.bar nav{display:flex;gap:.3rem;flex:1}
+.bar nav a{font:600 .85rem/1 var(--cond);color:var(--dim);text-decoration:none;padding:.45rem .55rem;border:1px solid transparent;border-radius:4px}
+.bar nav a:hover{color:var(--moon);border-color:var(--line)}
+.score{font:700 .95rem/1 var(--cond);color:var(--moon);white-space:nowrap}
+.score b{color:var(--orange);font-family:var(--display);font-weight:400;font-size:1.15rem}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem}
+.hero{padding:2.4rem 0 1.2rem}
+.series{font:600 .92rem/1.2 var(--cond);color:var(--dim);letter-spacing:.14em;display:flex;align-items:center;gap:.7rem;margin:0 0 .7rem}
+.series::before,.series::after{content:"";height:2px;width:40px;background:linear-gradient(90deg,transparent,var(--blue))}
+.series::after{background:linear-gradient(90deg,var(--blue),transparent)}
+h1{font-family:var(--display);font-weight:400;color:var(--moon);margin:0;line-height:.95;font-size:clamp(2.1rem,5.6vw,3.8rem);text-shadow:0 3px 0 #9a9890,0 6px 18px #000a}
+.h1-sub{display:block;font-size:.42em;color:var(--dim);text-shadow:none;margin-top:.5rem;letter-spacing:.05em}
+h2{font-family:var(--display);font-weight:400;color:var(--moon);font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.1;margin:0}
+h2 small{display:block;font:600 .9rem var(--cond);color:var(--orange);margin-top:.35rem;letter-spacing:.06em}
+h3{font:700 1.1rem/1.3 var(--cond);color:var(--moon);margin:1.6rem 0 .3rem;padding-bottom:.25rem;border-bottom:1px solid var(--line)}
+section.unit{border-top:2px solid var(--orange);padding:2rem 0 1rem;margin-top:1.4rem}
+p{margin:.4rem 0 .8rem}
+.intro{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;background:var(--deep);font-size:.95rem}
+.chips b{color:var(--orange)}
+.q{margin:.8rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;background:var(--panel)}
+.q.ok{border-left-color:var(--ok)}.q.no{border-left-color:var(--no)}
+.q .stem{margin:0 0 .55rem;color:var(--moon)}
+.q .num{font:700 1rem var(--cond);color:var(--orange);margin-right:.3rem}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+input[type=text],select{font:inherit;color:var(--moon);background:#081022;border:1px solid var(--line);border-radius:4px;padding:.45rem .6rem;max-width:100%}
+input[type=text]{width:11rem}
+select{min-width:9rem}
+.unitlbl{color:var(--dim);font-weight:600}
+button{font:700 .92rem/1 var(--cond);letter-spacing:.03em;color:var(--moon);background:var(--blue-deep);border:1px solid var(--blue);border-radius:4px;padding:.55rem .85rem;cursor:pointer}
+button:hover{background:var(--blue)}
+button.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.fb{font-weight:600;margin:.45rem 0 0;min-height:0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.opts label{display:block;padding:.3rem .4rem;border-radius:4px;cursor:pointer}
+.opts label:hover{background:#0b1734}
+.opts input{margin-right:.45rem;accent-color:var(--orange)}
+details.sol{margin-top:.55rem;border:1px solid var(--line);border-radius:6px;background:#0a1430;padding:.4rem .8rem}
+details.sol summary{cursor:pointer;font:700 .95rem var(--cond);color:var(--orange)}
+table{border-collapse:collapse;width:100%;font-size:.97rem;margin:.4rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:middle}
+th{background:var(--deep);font:700 .92rem/1.3 var(--cond);color:var(--moon)}
+td.k{width:105px;font:700 .92rem var(--cond);color:var(--blue);background:var(--deep)}
+.tbl{overflow-x:auto}
+.hint{color:var(--dim);font-size:.92rem}
+.summary{margin:2rem 0 1rem;padding:1.2rem;border:2px solid var(--orange);border-radius:10px;background:radial-gradient(ellipse at top,#16254a,#0c1630 70%)}
+.summary .big{font-family:var(--display);font-size:2.4rem;color:var(--orange);line-height:1}
+.summary .row{margin-top:.6rem}
+.miss{columns:2;column-gap:2rem;margin:.5rem 0;padding-left:1.1rem}
+@media (max-width:600px){.miss{columns:1}}
+footer{color:var(--dim);font-size:.9rem;border-top:1px solid var(--line);padding:1.6rem 0 3rem;margin-top:1rem}
+@media print{
+  body{background:#fff;color:#000}
+  .bar,.wrap>section,.hero,.intro,footer,.summary button{display:none !important}
+  .summary{display:block !important;border-color:#000;background:#fff;color:#000}
+  .summary .big{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <nav aria-label="Sections"><a href="#cm">5.1 Circular Motion</a><a href="#grav">5.2 Gravitation</a><a href="#results">Results</a></nav>
+  <span class="score" aria-live="polite">First try: <b id="s1">0</b> · Correct now: <b id="s2">0</b> / <span id="stot">0</span></span>
+</div></header>
+
+<div class="wrap">
+<header class="hero">
+  <p class="series"><span style="color:var(--blue)">★</span> PHYSICS: FROM EARTH TO THE MOON AND BEYOND <span style="color:var(--blue)">★</span></p>
+  <h1>Unit 5 Study Guide<span class="h1-sub">Circular motion and gravitation · TEKS P.5D, P.5F, P.5H</span></h1>
+</header>
+<div class="intro">
+  <p style="margin:0"><b>How it works:</b> Work each problem on paper with GUESS first. Then enter your answer and press <b>Check</b>. Numbers can be typed like <code>3.24e5</code> or <code>3.24 x 10^5</code>. Your <b>first-try</b> score counts only your first check on each question. After you check, open <b>See the solution</b> to compare your work.</p>
+</div>
+
+<section class="unit" id="cm"><h2>5.1 Uniform Circular Motion<small>P.5D · P.5F · P.5H</small></h2><div id="cm-body"></div></section>
+<section class="unit" id="grav"><h2>5.2 Law of Universal Gravitation<small>P.5H</small></h2><div id="grav-body"></div></section>
+
+<div class="summary" id="results">
+  <p class="series" style="margin:0 0 .6rem">MISSION REPORT</p>
+  <div class="row" style="align-items:flex-end;gap:2rem">
+    <div><div class="big" id="r1">0 / 0</div><div class="hint">first-try score</div></div>
+    <div><div class="big" id="r2" style="font-size:1.8rem">0 / 0</div><div class="hint">correct now</div></div>
+  </div>
+  <div class="row"><label for="sname" style="font:600 1rem var(--cond);color:var(--moon)">Name</label><input type="text" id="sname" autocomplete="name"><span class="hint" id="rtime"></span></div>
+  <p style="margin:.8rem 0 .2rem"><b>Review these:</b></p>
+  <ul class="miss" id="rmiss"><li>Nothing checked yet.</li></ul>
+  <div class="row"><button id="save">Save as PDF</button><button class="ghost" id="reset">Start over</button></div>
+</div>
+
+<footer>Unit 5 Study Guide · Circular Motion and Gravitation · Questions adapted from Summit Learning study guides.</footer>
+</div>
+
+<script>
+const X=n=>`× 10<sup>${n}</sup>`;
+const G=(g,u,e,s,sol)=>`<div class="tbl"><table>${[['Given',g],['Unknown',u],['Equation',e],['Substitute',s],['Solve',sol]].map(([k,v])=>`<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table></div>`;
+const VOC_CM=['A. centripetal acceleration','B. centripetal force','C. orbit','D. tangential velocity','E. uniform circular motion'];
+const VOC_G=['A. gravitational field','B. gravitational force','C. inverse square law','D. satellite','E. universal gravitation','F. universal gravitational constant'];
+const FR=['1/16','1/8','1/4','1/2','2','4','8','16'];
+const CHG=['It is cut in half','It doubles','It is 1/4 as much','It is 4 times as much','It stays the same'];
+const DIR=['← left','→ right','↑ up','↓ down'];
+
+/* type: sel (dropdown), mc (radio), num, arrows */
+const ITEMS=[
+ {u:'cm',h:'Vocabulary review',hp:'Match each description with the best vocabulary word.',chips:VOC_CM},
+ {u:'cm',id:'cv1',n:'1.',t:'sel',o:VOC_CM,a:2,s:'the motion of a satellite or a moon around a planet'},
+ {u:'cm',id:'cv2',n:'2.',t:'sel',o:VOC_CM,a:4,s:'the path of an object as it revolves around a fixed center of constant radius and at a constant speed'},
+ {u:'cm',id:'cv3',n:'3.',t:'sel',o:VOC_CM,a:3,s:'the speed of an object moving in a circle that makes a right angle with the acceleration vector pointed toward the center of the circle'},
+ {u:'cm',id:'cv4',n:'4.',t:'sel',o:VOC_CM,a:0,s:'as an object travels at constant speed in a circle, the continuous changing of direction results in a change in velocity'},
+ {u:'cm',id:'cv5',n:'5.',t:'sel',o:VOC_CM,a:1,s:'as the mass of an object travels at constant speed around a circular path, it creates this natural phenomenon'},
+ {u:'cm',h:'Apply'},
+ {u:'cm',id:'c1',n:'1.',t:'arrows',s:'A car travels <b>counterclockwise</b> around a circular track at a constant speed. For each position, choose the direction of the car\'s tangential velocity and its centripetal acceleration.',
+  rows:[['Top',0,3],['Left side',3,1],['Bottom',1,2],['Right side',2,0]],
+  sol:'<p>Velocity is tangent to the circle in the direction of travel. Centripetal acceleration always points to the center, at a right angle to the velocity.</p>'},
+ {u:'cm',id:'c2a',n:'2a.',t:'num',a:324000,tol:.02,unit:'m/s²',s:'A strawberry in a blender travels at 180 m/s in a circle with a radius of 0.1 m. What is the acceleration of the strawberry?',
+  sol:G('v = 180 m/s, r = 0.1 m','a<sub>c</sub>','a<sub>c</sub> = v² / r','(180)² / 0.1',`a<sub>c</sub> = 324,000 m/s² (3.24 ${X(5)} m/s²)`)},
+ {u:'cm',id:'c2b',n:'2b.',t:'mc',s:'Why is this acceleration so high?',o:['The speed is squared, and it is divided by a very small radius','The strawberry\'s mass is very small','Acceleration gets bigger when the radius gets bigger','The blender spins the strawberry in a straight line'],a:0,
+  sol:'<p>a<sub>c</sub> = v²/r. A high speed gets squared, and the tiny radius (0.1 m) divides into it. Mass does not appear in the equation for acceleration.</p>'},
+ {u:'cm',id:'c2c',n:'2c.',t:'num',a:1620,tol:.02,unit:'N',s:'If a piece of strawberry has a mass of 0.005 kg, what is the centripetal force on it?',
+  sol:G('m = 0.005 kg, a<sub>c</sub> = 324,000 m/s²','F<sub>c</sub>','F<sub>c</sub> = m a<sub>c</sub>','(0.005)(324,000)','F<sub>c</sub> = 1,620 N')},
+ {u:'cm',id:'c3a',n:'3a.',t:'num',a:49.5,tol:.02,unit:'m/s',s:'A space station\'s outer edge rotates to simulate Earth\'s gravitational field strength of 9.8 m/s². If the radius of the station is 250 m, what is the speed of the outer edge?',
+  sol:G('a<sub>c</sub> = 9.8 m/s², r = 250 m','v','v = √(a<sub>c</sub> r)','√[(9.8)(250)]','v ≈ 49.5 m/s')},
+ {u:'cm',id:'c3b',n:'3b.',t:'num',a:4.9,tol:.03,unit:'m/s²',s:'A location at half that radius moves at half the speed of the outer edge. What is the acceleration (simulated gravitational field) at this halfway point?',
+  sol:G('r = 125 m, v = 24.7 m/s','a<sub>c</sub>','a<sub>c</sub> = v² / r','(24.7)² / 125','a<sub>c</sub> ≈ 4.9 m/s², half of the outer edge. Half the speed squared is ¼; divided by half the radius gives ½.')},
+ {u:'cm',id:'c4a',n:'4a.',t:'sel',o:CHG,a:0,s:'A student swings a ball on a rope in a horizontal circle. If the student <b>doubles</b> the radius but keeps the same speed, how does the required centripetal force change?',
+  sol:'<p>F<sub>c</sub> = mv²/r. Doubling r with the same v cuts the force in half.</p>'},
+ {u:'cm',id:'c4b',n:'4b.',t:'sel',o:CHG,a:1,s:'If the student <b>halves</b> the radius but keeps the same speed, how does the required centripetal force change?',
+  sol:'<p>Halving r with the same v doubles the force.</p>'},
+ {u:'cm',id:'c5a',n:'5a.',t:'num',a:1.25,tol:.02,unit:'m',s:'A 0.050 kg tennis ball is swung on a rope in a horizontal circle with a centripetal acceleration of 20 m/s². If the ball moves at 5 m/s, what is the radius of its path?',
+  sol:G('a<sub>c</sub> = 20 m/s², v = 5 m/s','r','r = v² / a<sub>c</sub>','(5)² / 20','r = 1.25 m')},
+ {u:'cm',id:'c5b',n:'5b.',t:'num',a:1.0,tol:.02,unit:'N',s:'What is the centripetal force on the ball?',
+  sol:G('m = 0.050 kg, a<sub>c</sub> = 20 m/s²','F<sub>c</sub>','F<sub>c</sub> = m a<sub>c</sub>','(0.050)(20)','F<sub>c</sub> = 1.0 N')},
+ {u:'cm',id:'c5c',n:'5c.',t:'sel',o:['gravity','tension','normal force','friction'],a:1,s:'What produces this centripetal force?',
+  sol:'<p>Tension in the rope pulls the ball toward the center.</p>'},
+ {u:'cm',id:'c6a',n:'6a.',t:'num',a:1691,tol:.02,unit:'N',s:`A 200 kg communications satellite orbits Earth at 6.87 ${X(6)} m from the center of Earth. If Earth's mass is 5.98 ${X(24)} kg, what is the force of gravity on the satellite?`,
+  sol:G(`m = 200 kg, M = 5.98 ${X(24)} kg, d = 6.87 ${X(6)} m`,'F<sub>g</sub>','F<sub>g</sub> = G Mm / d²',`(6.674 ${X(-11)})(5.98 ${X(24)})(200) / (6.87 ${X(6)})²`,`F<sub>g</sub> ≈ 1.69 ${X(3)} N`)},
+ {u:'cm',id:'c6b',n:'6b.',t:'num',a:8.46,tol:.02,unit:'m/s²',s:'What is the centripetal acceleration of the satellite?',
+  sol:G('F<sub>c</sub> = F<sub>g</sub> = 1,690 N, m = 200 kg','a<sub>c</sub>','a<sub>c</sub> = F<sub>c</sub> / m','1,690 / 200','a<sub>c</sub> ≈ 8.46 m/s². Gravity is the centripetal force, so this is also g at that height.')},
+ {u:'cm',id:'c7',n:'7.',t:'mc',s:'A ball on a rope is swung in a <b>vertical</b> circle. Sketch a free-body diagram when the ball is halfway up (level with the center). Which force produces the centripetal (net inward) force?',
+  o:['Tension, because it is the only force pointing toward the center','Gravity, because it always pulls toward the center','Tension and gravity together, equally','A separate centripetal force, added to tension and gravity'],a:0,
+  sol:'<p>Two forces act: tension pointing horizontally toward the center, and gravity pointing straight down. Only tension points toward the center here. Gravity is at a right angle to the radius, so it changes the ball\'s speed instead.</p>'},
+ {u:'cm',id:'c8a',n:'8a.',t:'mc',s:'A child is on a playground swing. Sketch a free-body diagram at the very bottom of the swing. Which forces produce the centripetal force?',
+  o:['Tension up and gravity down; the net force (tension minus weight) points up, toward the center','Only gravity','Only tension; gravity has no effect at the bottom','A separate centripetal force, added to tension and gravity'],a:0,
+  sol:'<p>Tension from the chains points up and gravity points down. Tension must be bigger than the weight so the net force points up, toward the center of the circle.</p>'},
+ {u:'cm',id:'c8b',n:'8b.',t:'num',a:286,tol:.02,unit:'N',s:'The child\'s mass is 20 kg, the chains are 2 m long, and the swing moves at 3 m/s at the bottom. Find the combined tension in the chains.',
+  sol:G('m = 20 kg, r = 2 m, v = 3 m/s, g = 9.8 m/s²','T','T − mg = mv² / r, so T = mg + mv² / r','(20)(9.8) + (20)(3)² / 2','T = 196 N + 90 N = 286 N')},
+ {u:'cm',h:'Wrap up',hp:'A video narrator says: <i>"The astronauts are weightless because they are so high above Earth."</i>'},
+ {u:'cm',id:'c9a',n:'9a.',t:'mc',s:'Are the astronauts accelerating as they orbit Earth?',
+  o:['Yes. Their direction keeps changing, so their velocity changes, and they accelerate toward Earth\'s center','No. Their speed is constant, so they are not accelerating','No. There is no gravity in orbit to accelerate them','Yes. They are speeding up the whole time they orbit'],a:0,
+  sol:'<p>A change in direction is a change in velocity. They have a centripetal acceleration pointing toward Earth\'s center.</p>'},
+ {u:'cm',id:'c9b',n:'9b.',t:'mc',s:'Sketch a free-body diagram of an astronaut floating inside the orbiting station, not touching anything. Which forces act on the astronaut?',
+  o:['Only gravity, toward Earth\'s center','No forces at all','Gravity down and a normal force up','Gravity toward Earth and a centrifugal force pointing outward'],a:0,
+  sol:'<p>Only gravity (weight) acts, toward Earth\'s center. Nothing touches the astronaut, so there is no normal force.</p>'},
+ {u:'cm',id:'c9c',n:'9c.',t:'mc',s:'What is weight, and what pulls on us to make it?',
+  o:['Weight is the gravitational force on an object. Earth pulls on us, so the narrator is wrong: Earth still pulls strongly in orbit','Weight is the amount of matter in an object, so it never changes','Weight comes from air pushing down on us, so it disappears above the atmosphere','Weight is caused by the Sun\'s pull on us'],a:0,
+  sol:'<p>Weight is the force of gravity on an object (W = mg), caused by Earth\'s pull.</p>'},
+ {u:'cm',id:'c9d',n:'9d.',t:'mc',s:'What physical law describes weight, and how does it relate to distance?',
+  o:['The law of universal gravitation; the force weakens with the square of the distance from Earth\'s center','Newton\'s first law; the force weakens evenly with distance','The law of universal gravitation; the force drops to zero once you leave the atmosphere','Newton\'s third law; the force doubles when the distance doubles'],a:0,
+  sol:'<p>F<sub>g</sub> = G Mm / d² is an inverse-square law. At the station\'s height, about 400 km up, d only grows from 6.37 to 6.77 million meters, so gravity is still about 89% as strong as on the ground.</p>'},
+ {u:'cm',id:'c9e',n:'9e.',t:'mc',s:'Does an astronaut high above Earth have weight? If so, why do they float?',
+  o:['Yes. They float because they and the station are in free fall together, falling around Earth','No. They have no weight because they are above the atmosphere','Yes, but they float because the station\'s engines cancel gravity','No. The Moon\'s gravity cancels Earth\'s gravity'],a:0,
+  sol:'<p>Astronauts keep about 89% of their surface weight. They and the station fall together while moving sideways fast enough to keep missing Earth. Nothing pushes back on them, so they feel weightless.</p>'},
+
+ {u:'grav',h:'Vocabulary review',hp:'Match each description with the best vocabulary word.',chips:VOC_G},
+ {u:'grav',id:'gv1',n:'1.',t:'sel',o:VOC_G,a:3,s:'any object in orbit around a celestial body'},
+ {u:'grav',id:'gv2',n:'2.',t:'sel',o:VOC_G,a:0,s:'as a result of having mass, every object has this property that attracts objects within its sphere of influence toward its center of mass'},
+ {u:'grav',id:'gv3',n:'3.',t:'sel',o:VOC_G,a:4,s:'every particle in space attracts every other particle with a force directly proportional to each mass and inversely proportional to the square of the distance between them'},
+ {u:'grav',id:'gv4',n:'4.',t:'sel',o:VOC_G,a:5,s:'a proportionality value, the same everywhere in space, that relates two masses, the distance between them, and the gravitational force between them'},
+ {u:'grav',id:'gv5',n:'5.',t:'sel',o:VOC_G,a:2,s:'the change in some physical quantity is inversely proportional to the square of the distance from its source'},
+ {u:'grav',id:'gv6',n:'6.',t:'sel',o:VOC_G,a:1,s:'one of the four fundamental interactions of nature; it explains the attraction between any two objects in space'},
+ {u:'grav',h:'Apply, Part 1: effect of mass and distance',hp:'Two masses, M<sub>1</sub> and M<sub>2</sub>, are a distance d apart and attract with force F.'},
+ {u:'grav',id:'g1',n:'1.',t:'sel',o:FR,a:2,s:'The distance is doubled. The new force is ___ times the original force.',sol:'<p>Force depends on 1/d². Doubling d divides F by 2² = 4.</p>'},
+ {u:'grav',id:'g2',n:'2.',t:'sel',o:FR,a:5,s:'The mass of M<sub>2</sub> is four times greater. The new force is ___ times the original force.',sol:'<p>Force is directly proportional to each mass.</p>'},
+ {u:'grav',id:'g3',n:'3.',t:'sel',o:FR,a:2,s:'The force is 16 times greater. The new distance is ___ times the original distance.',sol:'<p>For F to grow 16 times, d² must shrink 16 times, so d becomes 1/4 as large.</p>'},
+ {u:'grav',id:'g4',n:'4.',t:'sel',o:FR,a:3,s:'The mass of M<sub>2</sub> is half as much. The new force is ___ times the original force.',sol:'<p>Halving one mass halves the force.</p>'},
+ {u:'grav',h:'Apply, Part 2: problems'},
+ {u:'grav',id:'g5',n:'5.',t:'num',a:97.2,tol:.02,unit:'N',s:`Calculate the gravitational force the Moon exerts on a 60.0 kg person standing on its surface. The Moon has a mass of 7.35 ${X(22)} kg and a radius of 1.74 ${X(6)} m.`,
+  sol:G(`m = 60.0 kg, M = 7.35 ${X(22)} kg, d = 1.74 ${X(6)} m`,'F<sub>g</sub>','F<sub>g</sub> = G Mm / d²',`(6.674 ${X(-11)})(7.35 ${X(22)})(60.0) / (1.74 ${X(6)})²`,'F<sub>g</sub> ≈ 97.2 N, about 1/6 of the person\'s weight on Earth (588 N)')},
+ {u:'grav',id:'g6',n:'6.',t:'num',a:1.37e14,tol:.02,unit:'kg',s:'An 82 kg robot is 100 m from the center of an asteroid. If the gravitational force between them is 75 N, what is the mass of the asteroid?',
+  sol:G('m = 82 kg, d = 100 m, F<sub>g</sub> = 75 N','M','M = F<sub>g</sub> d² / (G m)',`(75)(100)² / [(6.674 ${X(-11)})(82)]`,`M ≈ 1.37 ${X(14)} kg`)},
+ {u:'grav',id:'g7',n:'7.',t:'num',a:6.92e6,tol:.02,unit:'m',s:`The Hubble Space Telescope has a mass of 1.09 ${X(4)} kg. Earth has a mass of 5.97 ${X(24)} kg and exerts a gravitational force of 9.08 ${X(4)} N on the telescope. How far is the telescope from the center of Earth?`,
+  sol:G(`m = 1.09 ${X(4)} kg, M = 5.97 ${X(24)} kg, F<sub>g</sub> = 9.08 ${X(4)} N`,'d','d = √(G Mm / F<sub>g</sub>)',`√[(6.674 ${X(-11)})(5.97 ${X(24)})(1.09 ${X(4)}) / (9.08 ${X(4)})]`,`d ≈ 6.92 ${X(6)} m. Subtract Earth's radius (6.37 ${X(6)} m) and Hubble is about 550 km above the surface.`)},
+ {u:'grav',id:'g8',n:'8.',t:'num',a:8.88,tol:.02,unit:'N/kg',s:`Venus has a mass of 4.87 ${X(24)} kg and a radius of 6.05 ${X(6)} m. What is the gravitational field strength of Venus?`,
+  sol:G(`M = 4.87 ${X(24)} kg, r = 6.05 ${X(6)} m`,'g','g = G M / r²',`(6.674 ${X(-11)})(4.87 ${X(24)}) / (6.05 ${X(6)})²`,'g ≈ 8.88 N/kg')},
+ {u:'grav',h:'Wrap up',hp:'Astronauts visiting a planet drop a hammer and see that it takes 1.5 s to fall 7.0 m.'},
+ {u:'grav',id:'gwa',n:'a.',t:'num',a:6.22,tol:.02,unit:'N/kg',s:'What is the gravitational field strength at the surface of this planet? (Hint: use an acceleration equation from unit 2.)',
+  sol:G('d = 7.0 m, t = 1.5 s, starts from rest','g','d = ½ g t², so g = 2d / t²','2(7.0) / (1.5)²','g ≈ 6.22 m/s² (6.22 N/kg)')},
+ {u:'grav',id:'gwb',n:'b.',t:'num',a:1.09e24,tol:.03,unit:'kg',s:`If the planet has a radius of 3.42 ${X(6)} m, what is its mass?`,
+  sol:G(`g = 6.22 N/kg, r = 3.42 ${X(6)} m`,'M','M = g r² / G',`(6.22)(3.42 ${X(6)})² / (6.674 ${X(-11)})`,`M ≈ 1.09 ${X(24)} kg`)},
+];
+
+/* ---------- number parsing (accepts 3.24e5, 3.24 x 10^5, 3.24×10⁵, units, commas) ---------- */
+function parseNum(s){
+  const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+  s=String(s||'').trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+m.split('').map(c=>SUPD[c]).join(''));
+  s=s.replace(/\s*(kg|n\/kg|m\/s²|m\/s\^?2|m\/s|m|s|n)\s*$/i,'').replace(/,/g,'').replace(/\s+/g,'').replace(/[−–]/g,'-');
+  s=s.replace(/(?:[x×X*·]|\*\*)10(?:\^|\*\*)\(?(-?\d+)\)?$/,'e$1');
+  return s===''?NaN:Number(s);
+}
+
+/* ---------- state ---------- */
+const KEY='u5-study-guide-v1';
+let st={first:{},now:{},vals:{},name:''};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const Q=ITEMS.filter(i=>i.id);
+
+/* ---------- render ---------- */
+function render(){
+  ['cm','grav'].forEach(u=>{
+    const host=document.getElementById(u+'-body');host.innerHTML='';
+    ITEMS.filter(i=>i.u===u).forEach(i=>{
+      if(i.h){host.insertAdjacentHTML('beforeend',`<h3>${i.h}</h3>${i.hp?`<p>${i.hp}</p>`:''}${i.chips?`<div class="chips">${i.chips.map(c=>`<span><b>${c.slice(0,2)}</b>${c.slice(2)}</span>`).join('')}</div>`:''}`);return}
+      let ctl='';
+      if(i.t==='sel')ctl=`<div class="row"><select aria-label="Answer for ${i.n}"><option value="">Choose…</option>${i.o.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select><button type="button" class="chk">Check</button></div>`;
+      if(i.t==='num')ctl=`<div class="row"><input type="text" inputmode="decimal" aria-label="Answer for ${i.n} in ${i.unit}"><span class="unitlbl">${i.unit}</span><button type="button" class="chk">Check</button></div>`;
+      if(i.t==='mc')ctl=`<div class="opts" role="radiogroup" aria-label="Choices for ${i.n}">${i.o.map((o,k)=>`<label><input type="radio" name="${i.id}" value="${k}">${o}</label>`).join('')}</div><div class="row"><button type="button" class="chk">Check</button></div>`;
+      if(i.t==='arrows')ctl=`<div class="tbl"><table><tr><th>Car position</th><th>Tangential velocity</th><th>Centripetal acceleration</th></tr>${i.rows.map((r,k)=>`<tr><td>${r[0]}</td>${[1,2].map(c=>`<td><select data-r="${k}" data-c="${c}" aria-label="${r[0]} ${c===1?'velocity':'acceleration'}"><option value="">Choose…</option>${DIR.map((d,m)=>`<option value="${m}">${d}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</table></div><div class="row"><button type="button" class="chk">Check</button></div>`;
+      const sol=i.sol?`<details class="sol" hidden><summary>See the solution</summary>${i.sol}</details>`:'';
+      host.insertAdjacentHTML('beforeend',`<div class="q" id="q-${i.id}"><p class="stem"><span class="num">${i.n}</span>${i.s}</p>${ctl}<p class="fb" aria-live="polite"></p>${sol}</div>`);
+      const el=document.getElementById('q-'+i.id);
+      restore(i,el);
+      el.querySelector('.chk').onclick=()=>check(i,el);
+      if(i.t==='num')el.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')check(i,el)});
+    });
+  });
+  document.getElementById('sname').value=st.name||'';
+  tally();
+}
+function read(i,el){
+  if(i.t==='sel')return el.querySelector('select').value;
+  if(i.t==='num')return el.querySelector('input').value;
+  if(i.t==='mc'){const r=el.querySelector('input:checked');return r?r.value:''}
+  if(i.t==='arrows')return [...el.querySelectorAll('select')].map(s=>s.value);
+}
+function restore(i,el){
+  const v=st.vals[i.id];if(v==null)return;
+  if(i.t==='sel')el.querySelector('select').value=v;
+  if(i.t==='num')el.querySelector('input').value=v;
+  if(i.t==='mc'){const r=el.querySelector(`input[value="${v}"]`);if(r)r.checked=true}
+  if(i.t==='arrows')el.querySelectorAll('select').forEach((s,k)=>s.value=v[k]||'');
+  if(i.id in st.now)show(i,el,st.now[i.id],null);
+}
+function check(i,el){
+  const v=read(i,el);let ok,msg=null;
+  if(i.t==='arrows'){
+    if(v.some(x=>x===''))return feedback(el,null,'Choose a direction in every box first.');
+    let right=0;i.rows.forEach((r,k)=>{if(+v[2*k]===r[1])right++;if(+v[2*k+1]===r[2])right++});ok=right===8;
+    if(!ok)msg=`✗ ${right} of 8 arrows are right. Velocity follows the direction of travel; acceleration points to the center.`;
+  } else if(i.t==='num'){
+    const x=parseNum(v);if(!isFinite(x))return feedback(el,null,'Type a number, like 3.24e5 or 3.24 x 10^5.');
+    ok=Math.abs(x-i.a)/Math.abs(i.a)<=i.tol;
+    if(!ok){const r=x/i.a,lg=Math.log10(Math.abs(r));msg=(x>0&&Math.abs(lg-Math.round(lg))<0.01&&Math.round(lg)!==0)?'✗ Your digits look right, but the power of ten is off. Check your exponents and units.':'✗ Not yet. Recheck your GUESS steps.'}
+  } else {
+    if(v==='')return feedback(el,null,'Choose an answer first.');
+    ok=+v===i.a;
+  }
+  st.vals[i.id]=v;
+  if(!(i.id in st.first))st.first[i.id]=ok;
+  st.now[i.id]=ok;save();show(i,el,ok,msg);tally();
+}
+function feedback(el,ok,text){const f=el.querySelector('.fb');f.className='fb'+(ok===true?' ok':ok===false?' no':'');f.textContent=text}
+function show(i,el,ok,msg){
+  el.classList.toggle('ok',ok);el.classList.toggle('no',!ok);
+  feedback(el,ok,ok?'✓ Correct.':(msg||'✗ Not yet. Try again.'));
+  const d=el.querySelector('details.sol');if(d)d.hidden=false;
+}
+function tally(){
+  const tot=Q.length,f=Q.filter(i=>st.first[i.id]).length,n=Q.filter(i=>st.now[i.id]).length;
+  s1.textContent=f;s2.textContent=n;stot.textContent=tot;
+  r1.textContent=`${f} / ${tot}`;r2.textContent=`${n} / ${tot}`;
+  const miss=Q.filter(i=>i.id in st.first&&!st.first[i.id]).map(i=>`${i.u==='cm'?'5.1':'5.2'} #${i.n.replace(/\.$/,'')}`);
+  const todo=Q.filter(i=>!(i.id in st.first)).length;
+  rmiss.innerHTML=(miss.length?miss.map(m=>`<li>${m}</li>`).join(''):'<li>No first-try misses.</li>')+(todo?`<li><i>${todo} not checked yet</i></li>`:'');
+}
+document.getElementById('sname').addEventListener('input',e=>{st.name=e.target.value;save()});
+document.getElementById('save').onclick=()=>{rtime.textContent=new Date().toLocaleString();print()};
+document.getElementById('reset').onclick=()=>{st={first:{},now:{},vals:{},name:st.name};save();render();scrollTo(0,0)};
+render();
+</script>
+</body>
+</html>
